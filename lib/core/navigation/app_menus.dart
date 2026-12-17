@@ -97,8 +97,8 @@ class AppMenus {
       nivelRequerido: NivelAcesso.nivel2,
       subItems: [
         const MenuItem(
-          title: 'Gerenciar Membros',
-          icon: 'manage_accounts',
+          title: 'Gerenciar Grupos',
+          icon: 'groups',
           route: '/grupos-tarefas/gerenciar',
         ),
         const MenuItem(
@@ -114,8 +114,8 @@ class AppMenus {
       nivelRequerido: NivelAcesso.nivel2,
       subItems: [
         const MenuItem(
-          title: 'Gerenciar Membros',
-          icon: 'manage_accounts',
+          title: 'Gerenciar Grupos',
+          icon: 'groups',
           route: '/grupos-acoes-sociais/gerenciar',
         ),
         const MenuItem(
@@ -131,8 +131,8 @@ class AppMenus {
       nivelRequerido: NivelAcesso.nivel2,
       subItems: [
         const MenuItem(
-          title: 'Gerenciar Membros',
-          icon: 'manage_accounts',
+          title: 'Gerenciar Grupos',
+          icon: 'groups',
           route: '/grupos-trabalhos-espirituais/gerenciar',
         ),
         const MenuItem(
