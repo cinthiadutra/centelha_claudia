@@ -69,6 +69,12 @@ class AppMenus {
         ),
       ],
     ),
+    const MenuItem(
+      title: 'FINANCEIRO',
+      icon: 'payments',
+      route: '/financeiro',
+      somenteFinanceiro: true,
+    ),
     MenuItem(
       title: 'ADVERTÊNCIAS E SUSPENSÕES',
       icon: 'warning',
@@ -390,6 +396,7 @@ class MenuItem {
   final String? route;
   final List<MenuItem>? subItems;
   final NivelAcesso? nivelRequerido;
+  final bool somenteFinanceiro;
 
   const MenuItem({
     required this.title,
@@ -397,9 +404,13 @@ class MenuItem {
     this.route,
     this.subItems,
     this.nivelRequerido,
+    this.somenteFinanceiro = false,
   });
 
-  bool temPermissao(NivelAcesso nivelUsuario) {
+  bool temPermissao(NivelAcesso nivelUsuario, {bool financeiro = false}) {
+    if (somenteFinanceiro) {
+      return nivelUsuario == NivelAcesso.nivel4 || financeiro;
+    }
     if (nivelRequerido == null) return true;
     return nivelUsuario.index >= nivelRequerido!.index;
   }

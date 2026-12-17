@@ -22,6 +22,7 @@ import 'modules/cadastro/presentation/pages/pesquisar_page.dart';
 import 'modules/consultas/presentation/pages/ler_consulta_page.dart';
 import 'modules/consultas/presentation/pages/nova_consulta_page.dart';
 import 'modules/consultas/presentation/pages/pesquisar_consulta_page.dart';
+import 'modules/financeiro/presentation/financeiro_page.dart';
 import 'modules/grupos/domain/tipo_grupo.dart';
 import 'modules/grupos/presentation/pages/gerenciar_grupos_page.dart';
 import 'modules/grupos/presentation/pages/relatorios_grupos_page.dart';
@@ -112,10 +113,8 @@ class MyApp extends StatelessWidget {
         ),
         // Rotas GetX
         getPages: [
-          GetPage(
-            name: '/advertencias',
-            page: () => const AdvertenciasPage(),
-          ),
+          GetPage(name: '/financeiro', page: () => const FinanceiroPage()),
+          GetPage(name: '/advertencias', page: () => const AdvertenciasPage()),
           GetPage(
             name: '/advertencias/nova',
             page: () => const AdvertenciasPage(nova: true),

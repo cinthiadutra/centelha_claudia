@@ -19,6 +19,8 @@ import '../../modules/cadastro/presentation/controllers/cadastro_controller.dart
 import '../../modules/consultas/data/datasources/consulta_datasource.dart';
 import '../../modules/consultas/data/repositories/consulta_repository.dart';
 import '../../modules/consultas/presentation/controllers/consulta_controller.dart';
+import '../../modules/financeiro/data/financeiro_supabase.dart';
+import '../../modules/financeiro/domain/financeiro.dart';
 import '../../modules/grupos/domain/tipo_grupo.dart';
 import '../../modules/grupos/data/datasources/gestao_grupo_datasource.dart';
 import '../../modules/grupos/data/repositories/gestao_grupo_repository.dart';
@@ -42,6 +44,9 @@ Future<void> init() async {
   // Supabase Service
   sl.registerLazySingleton<SupabaseService>(() => SupabaseService.instance);
 
+  sl.registerLazySingleton<FinanceiroRepository>(
+    () => FinanceiroSupabase(sl()),
+  );
   sl.registerLazySingleton<AdvertenciasRepository>(
     () => AdvertenciasSupabase(sl()),
   );
