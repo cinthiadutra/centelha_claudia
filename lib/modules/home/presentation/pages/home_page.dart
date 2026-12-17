@@ -449,6 +449,7 @@ class _AppDrawer extends StatelessWidget {
 
   IconData _getIconData(String iconName) {
     final iconMap = {
+      'warning': Icons.warning_amber_rounded,
       'person_add': Icons.person_add,
       'add_circle': Icons.add_circle,
       'search': Icons.search,
@@ -510,6 +511,8 @@ class _AppDrawer extends StatelessWidget {
       '/membros/relatorios': '/membros/relatorios',
 
       // Consultas
+      '/advertencias': '/advertencias',
+      '/advertencias/nova': '/advertencias/nova',
       '/consultas/nova': '/consultas/nova',
       '/consultas/pesquisar': '/consultas/pesquisar',
       '/consultas/ler': '/consultas/ler',

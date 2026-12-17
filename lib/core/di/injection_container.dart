@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../modules/advertencias/data/advertencias_supabase.dart';
+import '../../modules/advertencias/domain/advertencia.dart';
 import '../../modules/auth/data/datasources/auth_datasource.dart';
 import '../../modules/auth/data/repositories/supabase_password_recovery.dart';
 import '../../modules/auth/domain/repositories/password_recovery.dart';
@@ -39,6 +41,10 @@ Future<void> init() async {
 
   // Supabase Service
   sl.registerLazySingleton<SupabaseService>(() => SupabaseService.instance);
+
+  sl.registerLazySingleton<AdvertenciasRepository>(
+    () => AdvertenciasSupabase(sl()),
+  );
 
   // ============ AUTH ============
 

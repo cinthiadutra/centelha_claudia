@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:sistema_ponto/sistema_ponto.dart';
 
 import 'core/di/auth_bloc_binding.dart';
+import 'modules/advertencias/presentation/advertencias_page.dart';
 import 'core/di/injection_container.dart' as di;
 import 'core/services/supabase_service.dart';
 import 'core/theme/app_theme.dart';
@@ -111,6 +112,14 @@ class MyApp extends StatelessWidget {
         ),
         // Rotas GetX
         getPages: [
+          GetPage(
+            name: '/advertencias',
+            page: () => const AdvertenciasPage(),
+          ),
+          GetPage(
+            name: '/advertencias/nova',
+            page: () => const AdvertenciasPage(nova: true),
+          ),
           GetPage(name: '/assistente', page: () => const AssistentePage()),
           GetPage(name: '/cadastrar', page: () => const CadastrarPage()),
           GetPage(name: '/pesquisar', page: () => const PesquisarPage()),

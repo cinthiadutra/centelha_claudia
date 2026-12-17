@@ -70,6 +70,23 @@ class AppMenus {
       ],
     ),
     MenuItem(
+      title: 'ADVERTÊNCIAS E SUSPENSÕES',
+      icon: 'warning',
+      nivelRequerido: NivelAcesso.nivel2,
+      subItems: [
+        const MenuItem(
+          title: 'Nova ocorrência',
+          icon: 'add_circle',
+          route: '/advertencias/nova',
+        ),
+        const MenuItem(
+          title: 'Lista geral e histórico',
+          icon: 'history',
+          route: '/advertencias',
+        ),
+      ],
+    ),
+    MenuItem(
       title: 'HISTÓRICO DE CONSULTAS',
       icon: 'history',
       nivelRequerido: NivelAcesso.nivel2,

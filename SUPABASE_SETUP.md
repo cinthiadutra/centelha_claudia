@@ -251,3 +251,34 @@ O app verifica o código com `OtpType.recovery` em uma sessão temporária em me
 Para validar em homologação, use uma conta de teste ativa com caixa de entrada acessível. Confira o envio, teste um código incorreto, use o código correto e salve uma senha diferente. Verifique que o app continua na tela de login, que a senha antiga falha e que a nova funciona pelo fluxo normal de `public-login`. Respeite os limites de envio e a validade do código configurados no projeto.
 
 [Modelos de e-mail do Supabase](https://supabase.com/docs/guides/auth/auth-email-templates)
+
+## Advertências e suspensões
+
+A migração `20261217000100_advertencias_suspensoes.sql` requer a tabela
+`membros_historico` e a função `get_user_nivel_permissao()`. O menu está
+disponível para usuários ativos de nível 2 ou superior. A tabela guarda uma
+cópia do nome e do cadastro na inclusão. O banco registra as versões em
+`advertencias_historico` e limita a edição a pontos e status por 720 horas.
+
+A visão `advertencias_resumo` soma por cadastro e ano civil de São Paulo.
+CANCELADO não pontua. A partir de 7 pontos a situação anual é AMARELO.
+A partir de 10 pontos, com suspensão manual não cancelada ou com status
+SUSPENSO, a situação anual é SUSPENSO. Isso não altera o acesso ao aplicativo.
+O teste `test/advertencias_sql.sql` roda em transação com rollback e precisa
+de um perfil ativo de nível 2 e um membro disponível.
+
+### Integração futura de SMS e push
+
+Por padrão, o aplicativo não envia mensagens. Quando houver um provedor,
+implemente e publique uma Edge Function autenticada no projeto Supabase.
+Configure o nome no build Flutter com
+`--dart-define=ADVERTENCIAS_NOTIFICAR_FUNCTION=notificar-advertencia`.
+O valor é o nome da função. Guarde os segredos do provedor somente no servidor.
+
+O app chama a função com os campos `advertencia_id`, `versao` e `canal`
+(`sms` ou `push`). A função deve validar a sessão e a permissão, confirmar
+a versão e rejeitar ocorrências canceladas, resolver o telefone ou token
+do dispositivo pelo cadastro e evitar envios duplicados. Use mensagem
+genérica sem expor motivo ou pontos na tela bloqueada. Responda HTTP 200
+com `{"enviado":true}` somente após confirmação do provedor. O aplicativo
+mantém o status da ocorrência sob controle do operador.
