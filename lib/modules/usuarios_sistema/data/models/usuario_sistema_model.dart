@@ -4,6 +4,7 @@ import '../../domain/entities/usuario_sistema.dart';
 class UsuarioSistemaModel extends UsuarioSistema {
   const UsuarioSistemaModel({
     required super.id,
+    super.financeiro,
     required super.numeroCadastro,
     required super.nome,
     super.username,
@@ -23,6 +24,7 @@ class UsuarioSistemaModel extends UsuarioSistema {
       username: entity.username,
       email: entity.email,
       nivelPermissao: entity.nivelPermissao,
+      financeiro: entity.financeiro,
       ativo: entity.ativo,
       dataCriacao: entity.dataCriacao,
       dataUltimaAlteracao: entity.dataUltimaAlteracao,
@@ -32,6 +34,7 @@ class UsuarioSistemaModel extends UsuarioSistema {
 
   factory UsuarioSistemaModel.fromJson(Map<String, dynamic> json) {
     return UsuarioSistemaModel(
+      financeiro: json['financeiro'] == true,
       id: json['id'] as String,
       numeroCadastro: (json['numero_cadastro'] as String?) ?? '',
       nome: json['nome'] as String,
@@ -55,6 +58,7 @@ class UsuarioSistemaModel extends UsuarioSistema {
       'username': username,
       'email': email,
       'nivel_permissao': nivelPermissao,
+      'financeiro': financeiro,
       'ativo': ativo,
       'created_at': dataCriacao.toIso8601String(),
       'updated_at': dataUltimaAlteracao?.toIso8601String(),

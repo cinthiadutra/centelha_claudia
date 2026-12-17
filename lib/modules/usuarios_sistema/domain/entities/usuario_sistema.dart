@@ -9,6 +9,7 @@ class UsuarioSistema extends Equatable {
   final String? username; // Nome de usuário para login (alternativa ao email)
   final String email;
   final int nivelPermissao; // 1, 2, 3 ou 4
+  final bool financeiro;
   final bool ativo;
   final DateTime dataCriacao;
   final DateTime? dataUltimaAlteracao;
@@ -16,6 +17,7 @@ class UsuarioSistema extends Equatable {
 
   const UsuarioSistema({
     required this.id,
+    this.financeiro = false,
     required this.numeroCadastro,
     required this.nome,
     this.username,
@@ -50,6 +52,7 @@ class UsuarioSistema extends Equatable {
     username,
     email,
     nivelPermissao,
+    financeiro,
     ativo,
     dataCriacao,
     dataUltimaAlteracao,
@@ -63,6 +66,7 @@ class UsuarioSistema extends Equatable {
     String? username,
     String? email,
     int? nivelPermissao,
+    bool? financeiro,
     bool? ativo,
     DateTime? dataCriacao,
     DateTime? dataUltimaAlteracao,
@@ -75,6 +79,7 @@ class UsuarioSistema extends Equatable {
       username: username ?? this.username,
       email: email ?? this.email,
       nivelPermissao: nivelPermissao ?? this.nivelPermissao,
+      financeiro: financeiro ?? this.financeiro,
       ativo: ativo ?? this.ativo,
       dataCriacao: dataCriacao ?? this.dataCriacao,
       dataUltimaAlteracao: dataUltimaAlteracao ?? this.dataUltimaAlteracao,

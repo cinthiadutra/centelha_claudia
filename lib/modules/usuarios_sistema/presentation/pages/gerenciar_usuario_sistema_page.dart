@@ -30,6 +30,7 @@ class _GerenciarUsuarioSistemaPageState
 
   int? nivelPermissaoSelecionado;
   bool ativoSelecionado = true;
+  bool financeiro = false;
   UsuarioSistema? usuarioEditando;
 
   bool _obscureSenha = true;
@@ -224,6 +225,16 @@ class _GerenciarUsuarioSistemaPageState
                       ),
                       const SizedBox(height: 16),
 
+                      if (usuarioEditando != null &&
+                          nivelPermissaoSelecionado != 4)
+                        SwitchListTile(
+                          title: const Text('Perfil Financeiro'),
+                          subtitle: const Text(
+                            'Permite consultar e editar mensalidades.',
+                          ),
+                          value: financeiro,
+                          onChanged: (v) => setState(() => financeiro = v),
+                        ),
                       SwitchListTile(
                         title: const Text('Usuário Ativo'),
                         subtitle: Text(ativoSelecionado ? 'Ativo' : 'Inativo'),
@@ -353,6 +364,8 @@ class _GerenciarUsuarioSistemaPageState
                               children: [
                                 Text('Email: ${usuario.email}'),
                                 Text('Cadastro: ${usuario.numeroCadastro}'),
+                                if (usuario.financeiro)
+                                  const Text('Perfil Financeiro'),
                                 Chip(
                                   label: Text(
                                     usuario.nivelPermissaoTexto,
@@ -438,6 +451,7 @@ class _GerenciarUsuarioSistemaPageState
       _senhaController.clear();
       _observacoesController.text = usuario.observacoes ?? '';
       nivelPermissaoSelecionado = usuario.nivelPermissao;
+      financeiro = usuario.financeiro;
       ativoSelecionado = usuario.ativo;
     });
   }
@@ -495,6 +509,7 @@ class _GerenciarUsuarioSistemaPageState
       _observacoesController.clear();
       nivelPermissaoSelecionado = null;
       ativoSelecionado = true;
+      financeiro = false;
     });
   }
 
@@ -521,6 +536,7 @@ class _GerenciarUsuarioSistemaPageState
           : _usernameController.text.trim().toLowerCase(),
       email: _emailController.text.trim().toLowerCase(),
       nivelPermissao: nivelPermissaoSelecionado!,
+      financeiro: nivelPermissaoSelecionado != 4 && financeiro,
       ativo: ativoSelecionado,
       dataCriacao: usuarioEditando?.dataCriacao ?? DateTime.now(),
       dataUltimaAlteracao: DateTime.now(),
