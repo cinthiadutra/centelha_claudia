@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../modules/auth/data/datasources/auth_datasource.dart';
+import '../../modules/auth/data/repositories/supabase_password_recovery.dart';
+import '../../modules/auth/domain/repositories/password_recovery.dart';
 import '../../modules/auth/data/datasources/auth_supabase_datasource.dart';
 import '../../modules/auth/data/repositories/auth_repository_impl.dart';
 import '../../modules/auth/domain/repositories/auth_repository.dart';
@@ -46,6 +48,7 @@ Future<void> init() async {
   // ============ AUTH ============
 
   // Bloc
+  sl.registerFactory<PasswordRecovery>(SupabasePasswordRecovery.new);
   sl.registerFactory(() => AuthBloc(repository: sl()));
 
   // Repository

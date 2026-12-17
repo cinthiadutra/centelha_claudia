@@ -8,3 +8,7 @@ verify_jwt = true
 
 [functions.public-login]
 verify_jwt = false
+
+[auth.email.template.recovery]
+subject = "Código de recuperação de senha do Centelha"
+content_path = "./supabase/templates/recovery.html"

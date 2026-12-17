@@ -235,3 +235,19 @@ try {
 - [Dashboard do Projeto](https://lnzhgnwwzvpplhaxqbvq.supabase.co)
 - [Supabase Auth](https://supabase.com/docs/guides/auth)
 - [Row Level Security](https://supabase.com/docs/guides/auth/row-level-security)
+
+## Recuperação de senha por código
+
+Em Authentication → Email Templates → Reset Password, inclua o código no corpo do e-mail. O diálogo do app usa o e-mail cadastrado, mesmo quando o login é feito por número de cadastro. Confira se outros aplicativos usam o mesmo modelo antes de remover o link padrão.
+
+```html
+<p>Digite este código no Centelha para redefinir sua senha.</p>
+<p><strong>{{ .Token }}</strong></p>
+<p>Se você não solicitou a alteração, ignore esta mensagem.</p>
+```
+
+O app verifica o código com `OtpType.recovery` em uma sessão temporária em memória. Após alterar a senha, solicita o encerramento global das sessões e retorna ao login. Se fechar o diálogo depois de verificar o código, solicite um novo.
+
+Para validar em homologação, use uma conta de teste ativa com caixa de entrada acessível. Confira o envio, teste um código incorreto, use o código correto e salve uma senha diferente. Verifique que o app continua na tela de login, que a senha antiga falha e que a nova funciona pelo fluxo normal de `public-login`. Respeite os limites de envio e a validade do código configurados no projeto.
+
+[Modelos de e-mail do Supabase](https://supabase.com/docs/guides/auth/auth-email-templates)

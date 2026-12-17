@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/di/injection_container.dart' as di;
+import '../../domain/repositories/password_recovery.dart';
+import 'password_recovery_dialog.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
 import '../bloc/auth_state.dart';
@@ -17,6 +20,24 @@ class _LoginPageState extends State<LoginPage> {
   final _loginController = TextEditingController();
   final _senhaController = TextEditingController();
   bool _obscurePassword = true;
+
+  Future<void> _recover() async {
+    final login = _loginController.text.trim();
+    final email = await showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => PasswordRecoveryDialog(
+        createRecovery: () => di.sl<PasswordRecovery>(),
+        initialEmail: login.contains('@') ? login : '',
+      ),
+    );
+    if (!mounted || email == null) return;
+    _loginController.text = email;
+    _senhaController.clear();
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Senha alterada. Entre com a nova senha.')),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -131,7 +152,14 @@ class _LoginPageState extends State<LoginPage> {
                               return null;
                             },
                           ),
-                          const SizedBox(height: 32),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: state is AuthLoading ? null : _recover,
+                              child: const Text('Esqueci minha senha'),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
                           // Botão Continuar
                           SizedBox(
                             width: double.infinity,
